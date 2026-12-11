@@ -32,3 +32,4 @@ secureData*.txt
 logfile.txt
 logfileConf.txt
 rmc_log.txt
+*SecureData.txt
