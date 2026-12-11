@@ -14,13 +14,12 @@
         <java.compiler.target>17</java.compiler.target>
         <java.compiler.source>17</java.compiler.source>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <dependency-check-maven.version>10.0.4</dependency-check-maven.version>
-        <json.version>20240303</json.version>
-        <mysql-connector-java.version>8.0.33</mysql-connector-java.version>
-        <gson.version>2.11.0</gson.version>
-        <okhttp.version>4.12.0</okhttp.version>
-        <jaxb-api.version>2.3.1</jaxb-api.version>
-        <bcprov-jdk15on.version>1.70</bcprov-jdk15on.version>
+        <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
+        <json.version>20260814</json.version>
+        <mysql-connector-j.version>9.7.0</mysql-connector-j.version>
+        <gson.version>2.15.0</gson.version>
+        <okhttp.version>5.5.1</okhttp.version>
+        <bcprov-jdk18on.version>1.87</bcprov-jdk18on.version>
         <junit.version>4.13.2</junit.version>
         <javax.servlet-api.version>4.0.1</javax.servlet-api.version>
         <proguard-base.version>6.2.2</proguard-base.version>
@@ -54,7 +53,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.12</version>
+                <version>0.8.16</version>
                 <executions>
                     <execution>
                         <goals>
@@ -186,21 +185,15 @@
             </dependency>
             <dependency>
                 <groupId>org.bouncycastle</groupId>
-                <artifactId>bcprov-jdk15on</artifactId>
-                <version>${bcprov-jdk15on.version}</version>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bcprov-jdk18on.version}</version>
                 <!-- bc needed for rms -->
                 <!-- <scope>provided</scope>-->
                 <scope>test</scope>
             </dependency>
             <dependency>
-                <groupId>javax.xml.bind</groupId>
-                <artifactId>jaxb-api</artifactId>
-                <version>${jaxb-api.version}</version>
-                <scope>test</scope>
-            </dependency>
-            <dependency>
                 <groupId>com.squareup.okhttp3</groupId>
-                <artifactId>okhttp</artifactId>
+                <artifactId>okhttp-jvm</artifactId>
                 <version>${okhttp.version}</version>
             </dependency>
             <dependency>
@@ -214,9 +207,9 @@
 <!--                <version>${derby.version}</version>-->
 <!--            </dependency>-->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>${mysql-connector-java.version}</version>
+                <groupId>com.mysql</groupId>
+                <artifactId>mysql-connector-j</artifactId>
+                <version>${mysql-connector-j.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.json</groupId>
