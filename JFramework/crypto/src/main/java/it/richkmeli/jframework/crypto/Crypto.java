@@ -195,15 +195,48 @@ public class Crypto {
         return SHA256.hash(input);
     }
 
-    // salt is enabled only during login process, instead set it as false for saving
-    // passwords into DB
+    /**
+     * Hashes a plaintext password for storage using PBKDF2WithHmacSHA256
+     * with a random salt. See
+     * {@link PasswordManager#hashPassword(String)}.
+     */
+    public static String hashPassword(String password) {
+        return PasswordManager.hashPassword(password);
+    }
+
+    /**
+     * Verifies a plaintext password against a stored hash. Legacy stored
+     * formats are still accepted so existing databases keep working. See
+     * {@link PasswordManager#verifyPassword(String, String)}.
+     */
+    public static boolean verifyPassword(String password, String storedHash) {
+        return PasswordManager.verifyPassword(password, storedHash);
+    }
+
+    /**
+     * Returns true when the stored hash should be replaced with a current
+     * PBKDF2 hash after a successful login.
+     */
+    public static boolean passwordNeedsRehash(String storedHash) {
+        return PasswordManager.needsRehash(storedHash);
+    }
+
+    /**
+     * @deprecated legacy login-protocol hash, kept for protocol
+     * compatibility. Store passwords with {@link #hashPassword(String)}.
+     */
+    @Deprecated
     public static String hashPassword(String password, boolean saltEnabled) {
         return PasswordManager.hashPassword(password, saltEnabled);
     }
 
-    // hashedPassword = db password, hashedSaltPassword = login password
-    public static boolean verifyPassword(String hashedPassword, String hashedSaltPassword) {
-        return PasswordManager.verifyPassword(hashedPassword, hashedSaltPassword);
+    /**
+     * @deprecated legacy login-protocol verification, kept for protocol
+     * compatibility. Use {@link #verifyPassword(String, String)}.
+     */
+    @Deprecated
+    public static boolean verifyLegacyLoginHash(String hashedPassword, String hashedSaltPassword) {
+        return PasswordManager.verifyLegacyLoginHash(hashedPassword, hashedSaltPassword);
     }
 
     public static void putData(File file, String secretKey, String key, String value) {

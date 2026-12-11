@@ -237,13 +237,26 @@ public class CryptoTest {
     @Test
     public void passwordTest() {
         for (String s : cryptoStrings) {
+            // PBKDF2 storage hash
+            String dbPW = Crypto.hashPassword(s);
+            assertTrue(Crypto.verifyPassword(s, dbPW));
+        }
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    public void legacyPasswordTest() {
+        for (String s : cryptoStrings) {
             // password for DB
             String dbPW = Crypto.hashPassword(s, false);
 
             // password for login
             String loginPW = Crypto.hashPassword(s, true);
 
-            assertTrue(Crypto.verifyPassword(dbPW, loginPW));
+            assertTrue(Crypto.verifyLegacyLoginHash(dbPW, loginPW));
+            // legacy stored hashes still verify against the plaintext
+            assertTrue(Crypto.verifyPassword(s, dbPW));
+            assertTrue(Crypto.passwordNeedsRehash(dbPW));
         }
     }
 
