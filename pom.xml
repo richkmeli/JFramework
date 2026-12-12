@@ -16,7 +16,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
         <json.version>20260814</json.version>
-        <mysql-connector-j.version>9.7.0</mysql-connector-j.version>
+        <mysql-connector-j.version>26.10.0</mysql-connector-j.version>
         <gson.version>2.15.0</gson.version>
         <okhttp.version>5.5.1</okhttp.version>
         <bcprov-jdk18on.version>1.87</bcprov-jdk18on.version>
