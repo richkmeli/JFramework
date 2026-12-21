@@ -15,7 +15,7 @@
         <java.compiler.source>17</java.compiler.source>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
-        <json.version>20260814</json.version>
+        <json.version>20261213</json.version>
         <mysql-connector-j.version>26.10.0</mysql-connector-j.version>
         <gson.version>2.15.0</gson.version>
         <okhttp.version>5.5.1</okhttp.version>
